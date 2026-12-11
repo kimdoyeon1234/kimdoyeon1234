@@ -6,7 +6,7 @@
 
 > **나의 불편함에서 시작해, 누군가의 일상을 바꾸기까지.**
 > 수백 명이 가입한 **UMC Product** 앱의 개발과 출시에 참여했고,
-> Android에서 출발해 Web · Server · AI 서비스로 영역을 넓히고 있어요.
+> Android에서 출발해 Web · Server · AI 서비스로 영역을 넓히고 있습니다.
 
 <table>
   <tr><td><img src="./assets/ic/school.svg" width="22"/></td><td>서울여자대학교 소프트웨어융합학과 · 2027.02 졸업 예정</td></tr>
