@@ -1,0 +1,20 @@
+{
+  "type": "normal",
+  "fileName": "profile-orange.svg",
+  "backgroundColor": "#ffffff",
+  "foregroundColor": "#1f2328",
+  "strongColor": "#FF5A1F",
+  "weakColor": "#8b949e",
+  "radarColor": "#FF7A1A",
+  "growingAnimation": true,
+  "contribColors": ["#ebedf0", "#ffd9bf", "#ffb27f", "#ff8a3d", "#ff5a1f"],
+  "darkMode": {
+    "type": "normal",
+    "backgroundColor": "#0d1117",
+    "foregroundColor": "#c9d1d9",
+    "strongColor": "#FF7A1A",
+    "weakColor": "#8b949e",
+    "radarColor": "#FF7A1A",
+    "contribColors": ["#21262d", "#4a2a12", "#8a4513", "#d2601a", "#ff8a3d"]
+  }
+}
