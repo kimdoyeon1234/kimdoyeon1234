@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/profile.yml", ".github/3d-contrib-orange.json"]
+    paths: [".github/workflows/profile.yml", ".github/3d-contrib-orange.json", "scripts/**"]
 
 permissions:
   contents: write
@@ -21,17 +21,15 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&bg_color=0D1117&title_color=FF7A1A&icon_color=FF7A1A&text_color=C9D1D9&ring_color=FF7A1A&border_color=30363D&border_radius=12
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&hide=stars&bg_color=0D1117&title_color=FF7A1A&icon_color=FF7A1A&text_color=C9D1D9&ring_color=FF7A1A&border_color=30363D&border_radius=12
           path: profile/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Top languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&bg_color=0D1117&title_color=FF7A1A&text_color=C9D1D9&border_color=30363D&border_radius=12
-          path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Languages card (by commits, incl. org repos)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/langs.py profile/langs.svg
 
       - name: 3D contribution graph
         uses: yoshi389111/github-profile-3d-contrib@latest
