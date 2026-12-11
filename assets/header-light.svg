@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <defs>
+    <filter id="blurBig" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="blurMid" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blurText" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7A1A" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#FF5A1F" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFB066"/>
+      <stop offset="0.5" stop-color="#FFE2C2"/>
+      <stop offset="1" stop-color="#FFB066"/>
+    </linearGradient>
+    <style>
+      .on { opacity: 0; animation: lightOn 1.6s ease-out 1.2s forwards; }
+      .spill { opacity: 0; transform-origin: 600px 40px; transform: scaleY(0.2);
+               animation: lightOn 1.6s ease-out 1.2s forwards, spread 2.2s ease-out 1.4s forwards; }
+      .text-on { opacity: 0.25; animation: textOn 1.2s ease-out 1.6s forwards; }
+      .lever { transform: translateY(24px); animation: flip 0.18s ease-in 1s forwards; }
+      .led { fill: #3a3a3a; animation: led 0.1s linear 1.15s forwards; }
+      @keyframes flip { to { transform: translateY(0px); } }
+      @keyframes led  { to { fill: #FF7A1A; } }
+      @keyframes lightOn {
+        0% {opacity: 0} 8% {opacity: .9} 14% {opacity: .1} 22% {opacity: .8}
+        28% {opacity: .2} 40% {opacity: 1} 100% {opacity: 1}
+      }
+      @keyframes spread { to { transform: scaleY(1); } }
+      @keyframes textOn { to { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="340" fill="#0D1117"/>
+
+  <!-- light spill on the wall -->
+  <rect class="spill" x="120" y="40" width="1060" height="300" fill="url(#spill)" filter="url(#blurBig)"/>
+
+  <!-- light fixture (off state) -->
+  <rect x="170" y="26" width="960" height="14" rx="7" fill="#2a2f36"/>
+  <rect x="160" y="18" width="980" height="10" rx="5" fill="#1c2127"/>
+  <!-- light fixture (on state) -->
+  <g class="on">
+    <rect x="150" y="10" width="1000" height="50" rx="25" fill="#FF7A1A" filter="url(#blurBig)"/>
+    <rect x="170" y="22" width="960" height="22" rx="11" fill="#FF8A3D" filter="url(#blurMid)"/>
+    <rect x="170" y="26" width="960" height="14" rx="7" fill="url(#tube)"/>
+  </g>
+
+  <!-- switch plate -->
+  <g>
+    <rect x="52" y="160" width="60" height="92" rx="10" fill="#1c2127" stroke="#30363d" stroke-width="2"/>
+    <rect x="66" y="178" width="32" height="56" rx="6" fill="#0D1117" stroke="#30363d"/>
+    <g class="lever"><rect x="70" y="182" width="24" height="24" rx="4" fill="#c9d1d9"/><rect x="74" y="186" width="16" height="3" rx="1.5" fill="#8b949e"/></g>
+    <circle class="led" cx="82" cy="244" r="3"/>
+  </g>
+
+  <!-- title text: glow layer + crisp layer -->
+  <g class="text-on" font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif" text-anchor="middle">
+    <text x="640" y="185" font-size="64" font-weight="800" fill="#FF7A1A" filter="url(#blurText)">김도연  DOYEON KIM</text>
+    <text x="640" y="185" font-size="64" font-weight="800" fill="#F5F5F5">김도연  <tspan fill="#FF7A1A">DOYEON KIM</tspan></text>
+    <text x="640" y="236" font-size="24" font-weight="500" fill="#c9d1d9">나의 불편함에서 시작해, 누군가의 일상을 바꾸기까지.</text>
+    <text x="640" y="276" font-size="17" font-weight="600" letter-spacing="4" fill="#8b949e">ANDROID  →  FULL-STACK DEVELOPER</text>
+  </g>
+</svg>
